@@ -1,0 +1,2 @@
+#include "src/resource.h"
+IDI_TRAY_ICON ICON "resources/tray_icon.ico"
