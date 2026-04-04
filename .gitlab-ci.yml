@@ -12,6 +12,8 @@ build_job:
     - shared               
   script:
     - cd build
+    - choco install cmake --installargs 'ADD_CMAKE_TO_PATH=System' -y
+    - refreshenv
     - cmake .. -G "%CMAKE_GENERATOR%" -A %CMAKE_PLATFORM%
     - cmake --build . --config Release
   artifacts:
