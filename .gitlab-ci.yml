@@ -1,0 +1,20 @@
+stages:
+  - build
+
+variables:
+  MSBUILD_PATH: 'C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Current\Bin\MSBuild.exe'
+  CMAKE_GENERATOR: 'Visual Studio 17 2022'
+  CMAKE_PLATFORM: 'x64'
+
+build_job:
+  stage: build
+  tags:
+    - shared               
+  script:
+    - cd build
+    - cmake .. -G "%CMAKE_GENERATOR%" -A %CMAKE_PLATFORM%
+    - cmake --build . --config Release
+  artifacts:
+    paths:
+      - build/Release/TrayApp.exe
+    expire_in: 1 week
