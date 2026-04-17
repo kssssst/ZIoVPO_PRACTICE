@@ -1,2 +1,5 @@
-#include "src/resource.h"
-IDI_TRAY_ICON ICON "resources/tray_icon.ico"
+#include "resources/src/resource.h"
+
+// NOTE: If you have a custom tray_icon.ico file, uncomment the line below:
+// IDI_TRAY_ICON ICON "resources/tray_icon.ico"
+// Otherwise, the application will use the default system icon

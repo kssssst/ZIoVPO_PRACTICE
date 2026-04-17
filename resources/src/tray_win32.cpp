@@ -38,11 +38,16 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
             break;
         }
         case WM_COMMAND:
-            if (LOWORD(wParam) == ID_FILE_EXIT) {
+        {
+            UINT id = LOWORD(wParam);
+            if (id == ID_FILE_EXIT || id == ID_TRAY_EXIT) {
                 RemoveTrayIcon();
                 PostQuitMessage(0);
+            } else if (id == ID_TRAY_OPEN) {
+                ShowMainWindow();
             }
             break;
+        }
         case WM_TRAYICON:
             if (lParam == WM_LBUTTONUP) {
                 ShowMainWindow();
@@ -103,7 +108,13 @@ void AddTrayIcon() {
     g_nid.uID = 1;
     g_nid.uFlags = NIF_ICON | NIF_MESSAGE | NIF_TIP;
     g_nid.uCallbackMessage = WM_TRAYICON;
-    g_nid.hIcon = LoadIcon(NULL, IDI_APPLICATION);
+    
+    // Пытаемся загрузить иконку из ресурсов, если не найдена - используем системную иконку
+    g_nid.hIcon = LoadIconW(GetModuleHandleW(nullptr), MAKEINTRESOURCEW(IDI_TRAY_ICON));
+    if (!g_nid.hIcon) {
+        g_nid.hIcon = LoadIconW(nullptr, IDI_APPLICATION);
+    }
+    
     wcscpy_s(g_nid.szTip, L"Tray Application");
     Shell_NotifyIconW(NIM_ADD, &g_nid);
 }
